@@ -187,6 +187,43 @@ describe('Pvt and Ltd', () => {
   });
 });
 
+describe('state names in the query', () => {
+  it.each(['Manthan Logistics Telangana', 'telangana manthan logistics', 'Manthan Logistics Pvt Ltd, Telengana'])(
+    '%s puts Telangana first and keeps the rest', (q) => {
+      const r = search(q);
+      expect(r).toMatchObject({ outcome: 'full', unknownWords: [], queryStates: ['Telangana'], total: 7 });
+      expect(r.results.map((x) => x.company.state === 'Telangana')).toEqual([true, true, false, false, false, false, false]);
+      expect(r.results[0]!.match.type).toBe('name_exact');
+    });
+  it.each([['Tamil Nadu', 52], ['tamilnadu', 52], ['New Delhi', 70], ['Gujrat', 67], ['west bengal', 57]])(
+    '"%s" alone lists that state', (q, total) => {
+      expect(search(q)).toMatchObject({ outcome: 'full', total });
+    });
+  it('recognises every state in the list and no company name word', () => {
+    for (const state of new Set(companies.map((c) => c.state))) expect(search(state).queryStates).toEqual([state]);
+    for (const c of companies) expect(search(c.name).queryStates).toEqual([]);
+  });
+  it('does not rescue an unknown company', () => {
+    expect(search('Infosys Karnataka')).toMatchObject({ outcome: 'none', unknownWords: ['infosys'] });
+  });
+});
+
+describe('details for the UI', () => {
+  it('marks what to highlight', () => {
+    expect(search('Manthan Log').results[0]!.match.highlight).toEqual([
+      { word: 'manthan', length: 7 }, { word: 'logistics', length: 3 }]);
+    expect(search('100685').results[0]!.match.cinRange).toEqual([15, 21]);
+  });
+  it('counts each filter option with the other filter applied', () => {
+    const r = search('', { states: ['Delhi'] });
+    expect(r.facets.states).toMatchObject({ Delhi: 70, Kerala: 52 });
+    expect(Object.values(r.facets.statuses).reduce((a, b) => a + b)).toBe(70);
+  });
+  it('separates known from unknown words', () => {
+    expect(search('Tata Steel')).toMatchObject({ outcome: 'none', knownWords: ['steel'], unknownWords: ['tata'] });
+  });
+});
+
 describe('no match', () => {
   it.each(['Infosys', 'Tata Steel', 'Wipro Software', 'Google India', 'Adani', 'Mahindra', 'Bajaj Finance',
     'Hindustan Unilever', 'Larsen and Toubro', 'Sunrise Enterprises', 'Kalyani Industries', '!!!', 'मंथन'])('%s finds nothing', (q) => {

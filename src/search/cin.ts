@@ -2,7 +2,13 @@ import type { Company } from '../data/companies';
 import { editDistance } from './text';
 
 export type CinMatchType = 'cin_exact' | 'cin_corrected' | 'cin_tail' | 'cin_prefix' | 'cin_typo';
-export interface CinHit { company: Company; type: CinMatchType; distance: number }
+export interface CinHit {
+  company: Company;
+  type: CinMatchType;
+  distance: number;
+  /** Which characters of the company number matched. Null for a typo. */
+  range: [number, number] | null;
+}
 
 const CIN_IN_TEXT = /\b[UL][\dOIL]{5}[A-Z]{2}[\dOIL]{4}[A-Z]{3}[\dOIL]{6}\b/g;
 
@@ -29,7 +35,11 @@ function lookUp(typed: string, companies: { company: Company }[]): CinHit[] {
   if (!isTail && !/\d/.test(typed)) return [];
 
   const find = (type: CinMatchType, test: (cin: string) => boolean): CinHit[] =>
-    companies.filter((c) => test(c.company.companyNumber)).map(({ company }) => ({ company, type, distance: 0 }));
+    companies.filter((c) => test(c.company.companyNumber)).map(({ company }) => {
+      const length = company.companyNumber.length;
+      const start = type === 'cin_tail' ? length - typed.length : 0;
+      return { company, type, distance: 0, range: [start, type === 'cin_prefix' ? typed.length : length] };
+    });
 
   let hits = find('cin_exact', (cin) => cin === typed);
   if (!hits.length) hits = find('cin_corrected', (cin) => fold(cin) === folded);
@@ -47,7 +57,7 @@ function lookUp(typed: string, companies: { company: Company }[]): CinHit[] {
     const distance = editDistance(folded, target, best);
     if (distance > best) continue;
     if (distance < best) { best = distance; hits.length = 0; }
-    hits.push({ company, type: 'cin_typo', distance });
+    hits.push({ company, type: 'cin_typo', distance, range: null });
   }
   return hits;
 }

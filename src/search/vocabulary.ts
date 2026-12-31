@@ -19,6 +19,10 @@ export class Vocabulary {
     this.words = [...new Set(words)].map((word) => ({ word, key: spellingKey(word) }));
   }
 
+  has(word: string): boolean {
+    return this.words.some((w) => w.word === word);
+  }
+
   /** Every name word this token could mean. Typos count only if nothing closer fits. */
   match(token: string): WordMatch[] {
     const key = spellingKey(token);
