@@ -9,7 +9,7 @@ it('formats capital in Lakhs or Cr', () => {
   expect(formatCapital(200000)).toBe('₹2 Lakhs');
   expect(formatCapital(100000)).toBe('₹1 Lakh');
   expect(formatCapital(9900000)).toBe('₹99 Lakhs');
-  expect(formatCapital(10000000)).toBe('₹1 Cr');
+  expect(formatCapital(10000000)).toBe('₹1.00 Cr');
   expect(formatCapital(42900000)).toBe('₹4.29 Cr');
 });
 it('marks whole and half-typed words', () => {

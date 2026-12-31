@@ -32,10 +32,12 @@ export function SearchBar({ query, onChange, inputRef }: Props) {
         onPaste={onPaste}
       />
       {query && (
-        <button type="button" className="search-clear" onClick={() => { onChange(''); inputRef.current?.focus(); }}>
-          Clear
+        <button type="button" className="search-clear" aria-label="Clear search"
+          onClick={() => { onChange(''); inputRef.current?.focus(); }}>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>
         </button>
       )}
+      <button type="submit" className="button search-submit">Search</button>
     </form>
   );
 }

@@ -75,7 +75,7 @@ export function App() {
     <>
       <header className="top">
         <div className="top-inner">
-          <h1>FileSure <span>Company search</span></h1>
+          <h1>Company search <span>Sample data for FileSure</span></h1>
           <SearchBar query={query} onChange={runSearch} inputRef={inputRef} />
           <button type="button" className="filter-button" onClick={() => setSheetOpen(true)}>
             Filters{filterCount > 0 && <span className="filter-count">{filterCount}</span>}
@@ -106,7 +106,7 @@ export function App() {
         </main>
       </div>
 
-      <footer className="foot">Sample data: {companyCount(companies.length)}, all made up.</footer>
+      <footer className="foot">These {companyCount(companies.length)} are made up. For real records, use <a href="https://www.filesure.in/search">filesure.in</a>.</footer>
 
       <FilterSheet open={sheetOpen} onClose={() => setSheetOpen(false)} total={response.total}
         filters={filters} onChange={changeFilters} facets={response.facets} />

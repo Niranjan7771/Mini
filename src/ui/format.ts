@@ -10,7 +10,7 @@ const trim = (n: number) => n.toLocaleString('en-IN', { maximumFractionDigits: 2
 
 /** ₹1 crore and above in Cr, below that in Lakhs. */
 export function formatCapital(rupees: number): string {
-  if (rupees >= 1e7) return `₹${trim(rupees / 1e7)} Cr`;
+  if (rupees >= 1e7) return `₹${(rupees / 1e7).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Cr`;
   const lakhs = trim(rupees / 1e5);
   return `₹${lakhs} ${lakhs === '1' ? 'Lakh' : 'Lakhs'}`;
 }
