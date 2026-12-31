@@ -27,7 +27,7 @@ function ResultList({ response }: { response: SearchResponse }) {
   );
 }
 
-function Summary({ query, response }: { query: string; response: SearchResponse }) {
+function Summary({ query, response, filterCount }: { query: string; response: SearchResponse; filterCount: number }) {
   const { outcome, total, totalUnfiltered, queryStates, unknownWords, truncated, results } = response;
   const inQueryState = results.some((r) => queryStates.includes(r.company.state));
   const onlyState = results[0]?.match.type === 'state';
@@ -38,7 +38,7 @@ function Summary({ query, response }: { query: string; response: SearchResponse 
         {outcome === 'partial' ? `No exact match. ${companyCount(total)} close to` : companyCount(total)}
         {query.trim() && <>{outcome === 'partial' ? ' ' : ' for '}“{shorten(query)}”</>}
       </h2>
-      {total < totalUnfiltered && outcome !== 'browse' && <p>{totalUnfiltered.toLocaleString('en-IN')} without filters</p>}
+      {total < totalUnfiltered && outcome !== 'browse' && <p>{totalUnfiltered.toLocaleString('en-IN')} without {filterCount === 1 ? 'the filter' : 'filters'}</p>}
       {unknownWords.length > 0 && (
         <p>Not in any company name: {shorten(unknownWords.map((w) => shorten(w, 20)).join(', '), 90)}</p>
       )}
@@ -94,7 +94,7 @@ export function App() {
           {isStart ? <StartState onSearch={runSearch} />
             : response.total > 0 ? (
               <>
-                <Summary query={searched} response={response} />
+                <Summary query={searched} response={response} filterCount={filterCount} />
                 <ResultList key={JSON.stringify([searched, filters])} response={response} />
               </>
             )

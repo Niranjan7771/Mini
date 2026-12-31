@@ -75,7 +75,7 @@ export function ActiveFilters({ filters, onChange }: Omit<Props, 'facets'>) {
           {v}<span aria-hidden="true">×</span>
         </button>
       ))}
-      <button type="button" className="link" onClick={() => onChange(NO_FILTERS)}>Clear filters</button>
+      <button type="button" className="link" onClick={() => onChange(NO_FILTERS)}>{chips.length === 1 ? 'Clear filter' : 'Clear filters'}</button>
     </div>
   );
 }

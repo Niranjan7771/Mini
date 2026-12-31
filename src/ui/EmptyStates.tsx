@@ -34,15 +34,16 @@ export function StartState({ onSearch }: { onSearch: (query: string) => void }) 
 export function HiddenByFilters({ query, filters, total, onReset }: {
   query: string; filters: Filters; total: number; onReset: () => void;
 }) {
+  const one = filters.statuses.length + filters.states.length === 1;
   const active = [filters.statuses.join(' or '), filters.states.join(' or ')].filter(Boolean).join(', ');
   return (
     <section className="panel">
-      <h2>Your filters are hiding {total === 1 ? 'the only match' : `all ${total} matches`}</h2>
+      <h2>Your {one ? 'filter is' : 'filters are'} hiding {total === 1 ? 'the only match' : `all ${total} matches`}</h2>
       <p>
         {companyCount(total)} {total === 1 ? 'matches' : 'match'}
-        {query.trim() && <> “{shorten(query)}”</>}, but none with these filters: {active}.
+        {query.trim() && <> “{shorten(query)}”</>}, but none with {one ? 'this filter' : 'these filters'}: {active}.
       </p>
-      <button type="button" className="button" onClick={onReset}>Clear filters and show {companyCount(total)}</button>
+      <button type="button" className="button" onClick={onReset}>Clear {one ? 'filter' : 'filters'} and show {companyCount(total)}</button>
     </section>
   );
 }

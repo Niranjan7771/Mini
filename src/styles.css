@@ -86,9 +86,9 @@ main { min-width: 0; min-height: 60vh; }
 .card h3 { font-size: 18px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
 .status { flex: none; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .status-active { color: #15753a; background: #ecfdf3; }
-.status-amalgamated { color: #864606; background: #fff1e2; }
-.status-strike-off { color: #c81616; background: #fef2f2; }
-.status-under-liquidation { color: #6b4e00; background: #fdf3b8; }
+.status-amalgamated { color: #2f4f73; background: #e3ecf7; }
+.status-strike-off { color: #b01212; background: #fde2e2; }
+.status-under-liquidation { color: #5a3200; background: #ffc64d; }
 .old-name, .note, .same-name { margin-top: 4px; font-size: 15px; color: var(--ink-soft); overflow-wrap: anywhere; }
 .old-name-hit { color: var(--ink); }
 .old-name-hit span { font-weight: 500; }
